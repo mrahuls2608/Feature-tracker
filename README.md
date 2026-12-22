@@ -12,6 +12,8 @@ MongoDB · Express · React / Next.js 16 · Node.js · Tailwind CSS · Redis (io
 
 ![Dashboard](docs/images/02-dashboard.png)
 
+**🎬 Watch:** [End-to-end product demo (2:49)](media/FeatureTrack_E2E_Demo.mp4) · [30-second ad](media/FeatureTrack_Ad_30s.mp4) — details in [media/README.md](media/README.md)
+
 </div>
 
 ---
@@ -697,6 +699,7 @@ Detailed roadmap: [docs/ROADMAP.md](docs/ROADMAP.md).
 | [docs/ROADMAP.md](docs/ROADMAP.md) | AI plans and future roadmap |
 | [sdk/README.md](sdk/README.md) | SDK options and methods |
 | [e2e/README.md](e2e/README.md) | Browser test scripts |
+| [media/README.md](media/README.md) | Demo video and ad: how they were made and how to regenerate them |
 
 ---
 

@@ -8,3 +8,6 @@ dist
 .DS_Store
 dump.rdb
 e2e/.artifacts
+media/source/**/raw
+media/source/**/frames
+media/source/**/still_*.png
