@@ -165,17 +165,22 @@ export function Callout({ tone = 'info', title, children, className }) {
 
 export function Modal({ open, onClose, title, description, children, footer, size = 'md' }) {
   const ref = useRef(null);
+  // Keep the latest onClose without re-running the focus effect: callers usually pass an inline
+  // function, and re-running the effect on every render bounced focus away mid-typing.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === 'Escape' && onClose?.();
+    const onKey = (e) => e.key === 'Escape' && closeRef.current?.();
     document.addEventListener('keydown', onKey);
     const prev = document.activeElement;
-    setTimeout(() => ref.current?.querySelector('input,select,textarea,button:not([data-close])')?.focus(), 30);
+    const timer = setTimeout(() => ref.current?.querySelector('input,select,textarea,button:not([data-close])')?.focus(), 30);
     return () => {
+      clearTimeout(timer);
       document.removeEventListener('keydown', onKey);
       prev?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   const widths = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' };
   return (
