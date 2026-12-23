@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=block" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b1220; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif; color: #f2f5fa; }
@@ -69,12 +70,18 @@
   #cap span { color: #6da7ec; }
 
   /* End */
-  #end { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  #endLogo { display: flex; align-items: center; gap: 26px; }
-  #endLogo img { width: 120px; height: 120px; }
-  #endLogo b { font-size: 110px; letter-spacing: -2px; }
-  #endTag { margin-top: 36px; font-size: 38px; color: #c9d6ea; }
-  #endSub { margin-top: 22px; font-size: 24px; color: #6da7ec; letter-spacing: 6px; text-transform: uppercase; font-weight: 600; }
+  /* Closing shot: the site's hero. A photo card grows into the background, then a frosted panel lands. */
+  #end { inset: 0; background: #eef3f8; overflow: hidden; font-family: Poppins, ui-sans-serif, system-ui, sans-serif; color: #0b1b2e; }
+  #endZoom { position: absolute; inset: 0; background: #0b1b2e; }
+  #endShift { position: absolute; inset: 0; }
+  #endShift img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  #endPanel { position: absolute; left: 150px; top: 200px; width: 860px; padding: 56px; border-radius: 48px; background: rgba(238,243,248,.88); backdrop-filter: blur(28px); display: flex; flex-direction: column; gap: 34px; }
+  #endLogo { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 600; }
+  #endTag { font-size: 92px; line-height: 1.02; font-weight: 600; letter-spacing: -3px; background: linear-gradient(90deg,#000,#666); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #endSub { display: flex; align-items: center; gap: 24px; }
+  #endSub span.cta { font-size: 30px; font-weight: 600; color: #fff; background: #0b1b2e; padding: 20px 40px; border-radius: 999px; }
+  #endSub span.note { font-size: 24px; color: #3b4c60; }
+  #endChip { position: absolute; left: 1220px; bottom: 150px; width: 480px; padding: 32px; border-radius: 32px; background: rgba(255,255,255,.93); box-shadow: 0 24px 64px rgba(11,27,46,.25); }
 </style>
 </head>
 <body>
@@ -154,9 +161,13 @@
   <div id="dots"></div>
 
   <div id="end" class="abs">
-    <div id="endLogo"><img src="../../../web/public/logo.svg" /><b>FeatureTrack</b></div>
-    <div id="endTag">Know which features your users actually adopt.</div>
-    <div id="endSub">Track · Understand · Ship</div>
+    <div id="endZoom"><div id="endShift"><img src="../../../web/public/landing/adoption.jpg" /></div></div>
+    <div id="endPanel">
+      <div id="endLogo"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9"/></svg>FeatureTrack</div>
+      <div id="endTag">Know what your users actually do, then build more of it</div>
+      <div id="endSub"><span class="cta">Create your workspace</span><span class="note">No credit card needed</span></div>
+    </div>
+    <div id="endChip"><div style="display:flex;justify-content:space-between;font-size:22px;color:#4a5b70"><span>Adoption · New Checkout</span><b style="color:#15803d">+48% lift</b></div><div style="font-size:84px;font-weight:600;letter-spacing:-3px;margin-top:8px">74%</div></div>
   </div>
 </div>
 
@@ -329,14 +340,21 @@ function render(t) {
   }
 
   // End card
-  const e1 = easeOut(span(t, C.logo, C.logo + .9));
-  set($('end'), { opacity: span(t, S.end + .1, S.end + .6) * (1 - span(t, C.duration - .8, C.duration)) });
-  set($('endLogo'), { transform: `scale(${lerp(.85, 1, e1)})`, opacity: e1 });
+  // The photo card grows from the right into the full frame, as the site's hero does on scroll.
+  const g = (x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)(span(t, S.end + .5, S.end + 1.7));
+  const kz = 1 - g;
+  set($('end'), { opacity: span(t, S.end + .1, S.end + .5) * (1 - span(t, C.duration - .8, C.duration)) });
+  set($('endZoom'), { clipPath: `inset(${kz * 14}% ${kz * 9}% ${kz * 12}% ${kz * 57}% round ${kz * 40}px)` });
+  set($('endShift'), { transform: `translate(${kz * 24}%, 0) scale(${1 - kz * .26 + span(t, S.end + 1.7, C.duration) * .04})` });
+  const e1 = easeOut(span(t, C.logo + .9, C.logo + 1.6));
+  set($('endPanel'), { opacity: e1, transform: `translateY(${(1 - e1) * 40}px)` });
+  set($('endLogo'), { opacity: e1 });
   set($('endTag'), { opacity: span(t, C.tagline, C.tagline + .7), transform: `translateY(${(1 - easeOut(span(t, C.tagline, C.tagline + .8))) * 20}px)` });
   set($('endSub'), { opacity: span(t, C.tagline + .7, C.tagline + 1.4) });
-  // Global fade in/out
-  set($('stage'), { opacity: span(t, 0, .4) * (1 - span(t, C.duration - .5, C.duration)) || (t < .4 ? span(t, 0, .4) : 0) });
+  const e2 = easeOut(span(t, S.end + .2, S.end + .9));
+  set($('endChip'), { opacity: e2, transform: `translateY(${(1 - e2) * 30}px)` });
 }
+
 window.render = render;
 render(0);
 </script>

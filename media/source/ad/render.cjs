@@ -10,7 +10,7 @@ fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT);
   p.on('pageerror', (e) => console.log('ERR', e.message));
   await p.addInitScript(`window.CUES = ${JSON.stringify(cues)}`);
   await p.goto('file://' + __dirname + '/ad.html');
-  await p.waitForTimeout(300);
+  await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
   const n = Math.round(cues.duration * cues.fps);
   for (let i = 0; i < n; i++) {
     await p.evaluate((t) => window.render(t), i / cues.fps);

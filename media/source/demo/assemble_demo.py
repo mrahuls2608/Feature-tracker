@@ -2,7 +2,7 @@ import json, subprocess, os
 J = json.load(open('timeline.json'))
 t0, tEnd, idx = J['t0'], J['tEnd'], J['index']
 TITLE, END = 5.0, 6.0
-CHAP = {'signup': 'Sign up', 'org': 'Organization', 'project': 'Project', 'key': 'API key', 'live': 'Live events', 'inspect': 'Event inspector',
+CHAP = {'landing': 'Homepage', 'zoom': 'Homepage', 'features': 'Product tour', 'signup': 'Sign up', 'org': 'Organization', 'project': 'Project', 'key': 'API key', 'live': 'Live events', 'inspect': 'Event inspector',
         'dashboard': 'Dashboard', 'events': 'Events', 'funnel': 'Funnel', 'dropoff': 'Insight', 'feature': 'Feature', 'adoption': 'Adoption',
         'rollout': 'Feature flag', 'webhook': 'Webhooks', 'team': 'Team', 'audit': 'Audit log', 'close': 'FeatureTrack'}
 # 1. frames → concat list with real durations, starting at t0

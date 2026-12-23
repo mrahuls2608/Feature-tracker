@@ -1,0 +1,109 @@
+/* FeatureTrack marketing page. Motion uses one easing curve throughout. */
+.page {
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ink: #0b1b2e;
+  --body: #3b4c60;
+  --soft: #4a5b70;
+  --line: #c9d6e3;
+  --bg: #eef3f8;
+  --teal: #0e7490;
+  background: var(--bg);
+  color: var(--ink);
+}
+.page a:focus-visible,
+.page button:focus-visible,
+.page summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.grad {
+  background: linear-gradient(90deg, #000000, #666666);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
+}
+.pretty { text-wrap: pretty; }
+
+/* Hero: the front photo card grows into the full background as the page scrolls. */
+.run { position: relative; height: 1700px; }
+.sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 800px; pointer-events: none; }
+.stage {
+  --t: 14%; --r: 9%; --b: 12%; --l: 57%; --sx: 24%; --sy: 0%; --sc: 0.26;
+  position: sticky; top: 0; height: 900px; overflow: hidden;
+}
+.zoom {
+  position: absolute; inset: 0; background: var(--ink);
+  clip-path: inset(calc((1 - var(--p)) * var(--t)) calc((1 - var(--p)) * var(--r)) calc((1 - var(--p)) * var(--b)) calc((1 - var(--p)) * var(--l)) round calc((1 - var(--p)) * 32px));
+  transition: clip-path 320ms var(--ease);
+}
+.shift {
+  position: absolute; inset: 0;
+  transform: translate(calc((1 - var(--p)) * var(--sx)), calc((1 - var(--p)) * var(--sy))) scale(calc(1 - (1 - var(--p)) * var(--sc)));
+  transition: transform 320ms var(--ease);
+}
+.photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: opacity 1000ms var(--ease), transform 6000ms var(--ease);
+}
+.back {
+  position: absolute; top: var(--t); right: var(--r); bottom: var(--b); left: var(--l);
+  border-radius: 32px; overflow: hidden; background: var(--ink);
+  box-shadow: 0 32px 80px rgba(11, 27, 46, 0.24);
+  opacity: calc(1 - var(--p) * 3);
+  transition: transform 1100ms var(--ease), opacity 320ms linear;
+}
+.back img { width: 100%; height: 100%; object-fit: cover; }
+.glass {
+  background: rgba(238, 243, 248, calc(min(1, var(--p) * 2.5) * 0.86));
+  backdrop-filter: blur(calc(min(1, var(--p) * 2.5) * 24px));
+  -webkit-backdrop-filter: blur(calc(min(1, var(--p) * 2.5) * 24px));
+  transition: background 320ms linear;
+}
+.chip {
+  position: absolute; z-index: 3; width: 340px;
+  left: calc(var(--l) + 24px); bottom: calc(var(--b) + 24px);
+}
+.hint { opacity: calc(1 - var(--p) * 4); }
+.nudge { animation: nudge 900ms ease-in-out infinite alternate; }
+@keyframes nudge { from { transform: translateY(-4px); } }
+.dot { transition: width 700ms var(--ease), background 700ms var(--ease); }
+
+/* Navigation pill and the full screen menu on phones. */
+.burger { display: none; }
+.line { position: absolute; left: 12px; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: all 700ms var(--ease); }
+.menu { position: fixed; inset: 0; z-index: 50; background: rgba(238, 243, 248, 0.97); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); }
+.menuItem { opacity: 0; transform: translateY(48px); transition: all 700ms var(--ease); }
+.menuOpen .menuItem { opacity: 1; transform: none; }
+
+/* Fade up on entering the viewport. */
+.reveal { opacity: 0; transform: translateY(64px); filter: blur(12px); transition: opacity 900ms var(--ease), transform 900ms var(--ease), filter 900ms var(--ease); }
+.revealIn { opacity: 1; transform: none; filter: none; }
+
+/* Tagline: each word lights up in reading order. */
+.word { color: rgba(11, 27, 46, 0.28); transition: color 600ms var(--ease); }
+.wordOn { color: var(--ink); }
+
+.btn { transition: transform 300ms var(--ease), background 300ms var(--ease); }
+.btn:active { transform: scale(0.98); }
+.faq summary { list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .plus { transition: transform 500ms var(--ease); }
+.faq[open] .plus { transform: rotate(45deg); }
+
+@media (max-width: 720px) {
+  .navLinks { display: none !important; }
+  .burger { display: block; }
+  .run { height: 1520px; }
+  .stage { --t: 75%; --r: 16px; --b: 16px; --l: 16px; --sx: 0%; --sy: 36%; --sc: 0.06; height: 880px; }
+  .chip { left: 32px; right: 32px; width: auto; bottom: 32px; }
+  .chipText { display: none; }
+  .ctrls { display: none !important; }
+  .hb br { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom, .shift, .photo, .back, .glass, .dot, .line, .menuItem, .reveal, .word, .btn, .faq .plus { transition: none !important; }
+  .nudge { animation: none; }
+  .reveal { opacity: 1; transform: none; filter: none; }
+}

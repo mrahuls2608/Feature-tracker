@@ -12,7 +12,7 @@ MongoDB · Express · React / Next.js 16 · Node.js · Tailwind CSS · Redis (io
 
 ![Dashboard](docs/images/02-dashboard.png)
 
-**🎬 Watch:** [End-to-end product demo (2:49)](media/FeatureTrack_E2E_Demo.mp4) · [30-second ad](media/FeatureTrack_Ad_30s.mp4) — details in [media/README.md](media/README.md)
+**🎬 Watch:** [End-to-end product demo (3:43)](media/FeatureTrack_E2E_Demo.mp4) · [30-second ad](media/FeatureTrack_Ad_30s.mp4) — details in [media/README.md](media/README.md)
 
 </div>
 

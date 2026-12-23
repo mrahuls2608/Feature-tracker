@@ -11,3 +11,12 @@ e2e/.artifacts
 media/source/**/raw
 media/source/**/frames
 media/source/**/still_*.png
+
+# Generated while rendering the films
+media/source/**/*.wav
+media/source/demo/body.*
+media/source/demo/captions.ass
+media/source/demo/lengths.json
+media/source/demo/timeline.json
+media/source/demo/cards/title/
+media/source/demo/cards/end/

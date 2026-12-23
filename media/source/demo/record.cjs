@@ -70,13 +70,38 @@ const CURSOR = `
   let t0;
   const mark = (id, caption) => { marks.push({ id, caption, t: Date.now() / 1000 }); console.log('▸', id); };
 
-  await page.goto(`${B}/register`);
-  await sleep(600);
+  // Scrolls the page by dy pixels over ms milliseconds, in small steps so the recording stays smooth.
+  const glide = async (dy, ms) => {
+    const steps = Math.max(1, Math.round(ms / 33));
+    for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, dy / steps); await sleep(33); }
+  };
+
+  await page.goto(`${B}/`);
+  await page.waitForLoadState('networkidle');
+  await sleep(800);
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: 1600, maxHeight: 900, everyNthFrame: 1 });
   t0 = Date.now() / 1000;
 
+  // 0. Landing page
+  mark('landing', 'Priya, a product manager, finds FeatureTrack. The photo deck shows live numbers from the demo store');
+  await moveTo(1180, 620, 30);
+  await sleep(4600);
+  mark('zoom', 'As she scrolls, the front photo grows into the background');
+  await glide(820, 3200);
+  await sleep(1800);
+  mark('features', 'Adoption, funnels, rollouts and live events: the four answers her team keeps asking for');
+  const featuresTop = await page.evaluate(() => document.getElementById('features').getBoundingClientRect().top);
+  await glide(featuresTop + 40, 3000);
+  await sleep(2600);
+  await glide(560, 1400);
+  await sleep(1800);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  await sleep(1800);
+
   // 1. Sign up
-  mark('signup', 'Priya, a product manager, signs up for FeatureTrack');
+  mark('signup', 'She creates her workspace');
+  await click(page.getByRole('link', { name: 'Create your workspace' }).nth(1));
+  await page.waitForURL('**/register');
   await sleep(900);
   await type('input[autocomplete=name]', 'Priya Sharma');
   await type('input[type=email]', `priya.${Date.now().toString(36)}@acme.io`);
@@ -134,10 +159,14 @@ const CURSOR = `
   const backfill = spawn('node', ['simulate.js', '--users', '600', '--days', '60'], { cwd: DEMO, env: { ...process.env, FEATURETRACK_API_KEY: key }, stdio: 'ignore' });
   const backfillDone = new Promise((r) => backfill.on('exit', r));
   await sleep(3500);
-  mark('inspect', 'Every event can be inspected: user, timestamp, properties and its de-duplication ID');
+  mark('inspect', 'She pauses the stream and inspects an event: user, timestamp, properties and its de-duplication ID');
+  await click('main button:has-text("Pause")');
+  await sleep(900);
   await click('main li >> nth=2');
   await sleep(3200);
   await page.keyboard.press('Escape');
+  await sleep(600);
+  await click('main button:has-text("Resume")');
   await backfillDone;
   await sleep(1500);
 
